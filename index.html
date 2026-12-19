@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ganesh Shinde — CAD &amp; 3D-printable parts</title>
+<meta name="description" content="CAD modelling, 3D-printable product design and STL repair. Sample work: a printable ducted drone frame, phone stand, enclosure, cable clips and a watertight STL repair.">
+<meta property="og:title" content="Ganesh Shinde — CAD &amp; 3D-printable parts">
+<meta property="og:description" content="From sketch, photo or broken STL to a print-ready file. Five sample builds.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23DE5F1E'/%3E%3Cpath d='M8 22V10h4l4 7 4-7h4v12h-4v-6l-4 7-4-7v6z' fill='%23F5F1E8'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#F3EFE6; --card:#FBF8F1; --ink:#1B1A17; --muted:#6B665C;
+    --line:rgba(27,26,23,.14); --accent:#DE5F1E; --accent-ink:#B4470F;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .mono{font:600 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+
+  /* top bar */
+  header.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;letter-spacing:-.01em}
+  .brand i{width:22px;height:22px;border-radius:6px;background:var(--accent);display:inline-block;
+           -webkit-mask:radial-gradient(circle at 50% 50%,transparent 0 7px,#000 7.5px);mask:radial-gradient(circle at 50% 50%,transparent 0 7px,#000 7.5px)}
+  nav.top{display:flex;gap:22px}
+  nav.top a{text-decoration:none;font-size:14px;color:var(--muted)}
+  nav.top a:hover{color:var(--ink)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center;padding:40px 0 56px}
+  .kicker{color:var(--accent-ink);margin-bottom:18px}
+  h1{font:600 clamp(40px,6vw,68px)/1.02 var(--serif);letter-spacing:-.02em;margin:0 0 22px}
+  h1 em{font-style:italic;color:var(--accent-ink)}
+  .lede{font-size:18px;color:#3B382F;max-width:34em;margin:0 0 30px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid var(--ink)}
+  .btn.solid{background:var(--ink);color:#F8F4EA}
+  .btn.ghost:hover{background:rgba(27,26,23,.06)}
+  .btn.solid:hover{background:#000}
+  .hero-art{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#E7E1D4;box-shadow:0 24px 60px -32px rgba(60,40,10,.35)}
+  .hero-art img{width:100%;aspect-ratio:16/11;object-fit:cover}
+  .hero-art figcaption{display:flex;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--line);color:var(--muted);background:var(--card)}
+
+  /* stat strip */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin-bottom:64px}
+  .stats b{display:block;font:600 30px/1.05 var(--serif)}
+  .stats span{color:var(--muted);font-size:13px}
+
+  /* section heads */
+  section{padding:0 0 70px}
+  .sechead{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin:0 0 26px}
+  .sechead h2{font:600 clamp(28px,3.4vw,40px)/1.1 var(--serif);letter-spacing:-.01em;margin:0}
+  .sechead p{margin:0;color:var(--muted);font-size:14px;max-width:30em}
+
+  /* work cards */
+  .work{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 16px 22px;display:flex;flex-direction:column}
+  .card.wide{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:center;padding:16px 24px 16px 16px}
+  .shot{border-radius:14px;overflow:hidden;background:#E7E1D4;border:1px solid var(--line)}
+  .shot img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .card.wide .shot img{aspect-ratio:16/10}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:100%}
+  .pair figure{overflow:hidden;border-radius:14px}
+  .pair figure img{height:100%;aspect-ratio:auto}
+  .pair figure{margin:0;position:relative}
+  .pair figure img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:14px;border:1px solid var(--line)}
+  .pair figcaption{position:absolute;left:10px;top:10px;background:rgba(27,26,23,.82);color:#F8F4EA;border-radius:6px;padding:3px 7px}
+  .body{padding:18px 6px 0}
+  .card.wide .body{padding:6px 0}
+  .num{color:var(--accent-ink);margin-bottom:10px}
+  .card h3{font:600 clamp(22px,2.4vw,30px)/1.12 var(--serif);letter-spacing:-.01em;margin:0 0 10px}
+  .card p{margin:0 0 16px;color:#3B382F;font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px;padding:0;list-style:none}
+  .chips li{border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);font:600 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+  .dl{display:flex;gap:14px;flex-wrap:wrap;margin-top:auto}
+  .dl a{font-size:13px;font-weight:600;text-decoration:none;color:var(--accent-ink);border-bottom:1.5px solid rgba(180,71,15,.35)}
+  .dl a:hover{border-color:var(--accent-ink)}
+  .dl span{font-size:13px;color:var(--muted)}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .step{border-top:1.5px solid var(--ink);padding-top:14px}
+  .step .n{font:600 13px var(--mono);color:var(--accent-ink);letter-spacing:.1em}
+  .step h3{font:600 20px/1.2 var(--serif);margin:8px 0 8px}
+  .step p{margin:0;font-size:14px;color:#3B382F}
+
+  /* pricing */
+  .pricing{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+  .pricing h2{font:600 clamp(28px,3.4vw,40px)/1.1 var(--serif);margin:0 0 12px}
+  .pricing p{color:var(--muted);font-size:14px;max-width:26em}
+  .rates{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+  .rates li{display:flex;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .rates .name{font-size:15px}
+  .rates .dots{flex:1;border-bottom:1.5px dotted rgba(27,26,23,.25);transform:translateY(-4px)}
+  .rates .price{font:600 15px var(--mono);white-space:nowrap}
+  .rates .price small{font-weight:500;color:var(--muted)}
+  .fine{margin-top:14px;font-size:12.5px;color:var(--muted)}
+
+  /* contact */
+  .contact{background:#1E1D1A;color:#F5F1E7;border-radius:24px;padding:46px 46px 42px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:end;margin:8px 0 26px}
+  .contact h2{font:600 clamp(30px,3.6vw,46px)/1.08 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
+  .contact p{margin:0;color:#B9B3A4;max-width:30em}
+  .contact .links{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+  .contact a{display:inline-block;text-decoration:none;font-weight:650;border:1.5px solid #F5F1E7;border-radius:10px;padding:11px 16px;min-width:190px;text-align:center}
+  .contact a.solid{background:var(--accent);border-color:var(--accent);color:#1B1A17}
+  .contact a:hover{opacity:.86}
+  .contact .pending{font-size:12.5px;color:#8F8A7C;text-align:right}
+
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 0 40px;color:var(--muted);font-size:13px}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;gap:28px;padding-top:22px}
+    .stats{grid-template-columns:1fr 1fr;gap:16px 20px}
+    .work{grid-template-columns:1fr}
+    .card.wide{grid-template-columns:1fr;padding:16px 16px 22px}
+    .steps{grid-template-columns:1fr 1fr}
+    .pricing{grid-template-columns:1fr;gap:20px}
+    .contact{grid-template-columns:1fr;padding:32px 24px}
+    .contact .links{align-items:flex-start}
+    nav.top{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="#top"><i></i>Ganesh Shinde</a>
+    <nav class="top">
+      <a href="#work">Work</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top" style="padding-top:30px">
+    <div>
+      <div class="mono kicker">CAD · 3D-printable parts · STL repair</div>
+      <h1>Parts that print <em>right</em> the first time.</h1>
+      <p class="lede">I model functional parts from a sketch, a photo or a broken sample — and hand back a print-ready STL you can slice the same day.</p>
+      <div class="cta">
+        <a class="btn solid" href="#work">See the work</a>
+        <a class="btn ghost" href="#contact">Get a quote</a>
+      </div>
+    </div>
+    <figure class="hero-art" style="margin:0">
+      <img src="img/05-kestrel-hero.jpg" alt="Kestrel-3: a 3D-printable ducted drone frame">
+      <figcaption><span class="mono">Kestrel-3 frame</span><span class="mono">6 printed parts</span></figcaption>
+    </figure>
+  </section>
+
+  <div class="stats">
+    <div><b>5</b><span>sample builds, all printable</span></div>
+    <div><b>0</b><span>open edges after repair</span></div>
+    <div><b>24–48 h</b><span>typical STL repair turnaround</span></div>
+    <div><b>STL · 3MF</b><span>+ source file on delivery</span></div>
+  </div>
+
+  <section id="work">
+    <div class="sechead">
+      <h2>Selected work</h2>
+      <p>Five parts, five different problems. Every file here is watertight and checked before delivery.</p>
+    </div>
+
+    <div class="work">
+
+      <!-- 01 -->
+      <article class="card">
+        <div class="shot"><img src="img/01-phone-stand.jpg" alt="Parametric phone and tablet stand holding a phone"></div>
+        <div class="body">
+          <div class="mono num">01 — Desk product</div>
+          <h3>Parametric phone &amp; tablet stand</h3>
+          <p>One printed part: 110 × 76 mm base, 18° recline, 14 mm front lip with a 16 mm cable slot and silicone pads. The same script re-sizes it for any phone or tablet.</p>
+          <ul class="chips"><li>1 part</li><li>No supports</li><li>572 tris</li><li>120 cm³</li></ul>
+          <div class="dl"><a href="files/01-phone-stand.stl" download>Download STL ↓</a><span>Watertight · 0 non-manifold edges</span></div>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="card">
+        <div class="shot"><img src="img/02-enclosure.jpg" alt="Two-part electronics enclosure, lid lifted to show the PCB inside"></div>
+        <div class="body">
+          <div class="mono num">02 — Enclosure</div>
+          <h3>Two-part electronics enclosure</h3>
+          <p>92 × 62 × 26 mm shell with 1.8 mm walls, four PCB standoffs, four vent slots, a 14 mm cable port and a plug-fit lid. Shown exploded with a sample board inside.</p>
+          <ul class="chips"><li>2 parts</li><li>1.8 mm walls</li><li>2,756 + 220 tris</li><li>Watertight</li></ul>
+          <div class="dl"><a href="files/02-enclosure-bottom.stl" download>Bottom ↓</a><a href="files/02-enclosure-lid.stl" download>Lid ↓</a></div>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="card">
+        <div class="shot"><img src="img/03-cable-clips.jpg" alt="Three snap-on cable clips in different sizes"></div>
+        <div class="body">
+          <div class="mono num">03 — Parametric family</div>
+          <h3>Snap-on cable clips</h3>
+          <p>One parametric clip, three sizes for 3, 5 and 8 mm cables: 12 mm tall, 3.2 mm wall, a 0.78 × cable-width snap opening and a flat base for tape or a screw.</p>
+          <ul class="chips"><li>3 sizes</li><li>1,546–1,624 tris</li><li>Prints flat</li></ul>
+          <div class="dl"><a href="files/03-cable-clip-3mm.stl" download>3 mm ↓</a><a href="files/03-cable-clip-5mm.stl" download>5 mm ↓</a><a href="files/03-cable-clip-8mm.stl" download>8 mm ↓</a></div>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="card">
+        <div class="pair">
+          <figure><img src="img/04-repair-before.jpg" alt="Broken duct mesh before repair"><figcaption class="mono">Before</figcaption></figure>
+          <figure><img src="img/04-repair-after.jpg" alt="Duct mesh after repair: closed and watertight"><figcaption class="mono">After</figcaption></figure>
+        </div>
+        <div class="body">
+          <div class="mono num">04 — STL repair</div>
+          <h3>181 open edges → 0</h3>
+          <p>A duct with 225 missing triangles and 140 flipped normals. Holes closed, normals rebuilt, duplicate faces removed — back to a watertight solid (20,967 mm³).</p>
+          <ul class="chips"><li>24 h turnaround</li><li>Watertight: yes</li><li>0 non-manifold</li></ul>
+          <div class="dl"><a href="files/04-duct-repaired.stl" download>Repaired STL ↓</a><span>Same-day quotes on WhatsApp/email</span></div>
+        </div>
+      </article>
+
+      <!-- 05 -->
+      <article class="card wide">
+        <div class="shot"><img src="img/05-kestrel-hero.jpg" alt="Kestrel-3 ducted cinewhoop frame, assembled"></div>
+        <div class="body">
+          <div class="mono num">05 — Full product</div>
+          <h3>Kestrel-3 — 3-inch ducted cinewhoop frame</h3>
+          <p>A complete 3D-printable micro drone frame: four ducted rings, four arms, chassis plate, top plate, camera cage and antenna mount. Parameters tuned across 10,000 simulated variants and exported as six printable parts (7–27 g each, PETG).</p>
+          <ul class="chips"><li>176 mm diagonal</li><li>6 printed parts</li><li>PETG · 0.2 mm layers</li><li>Validated STLs</li></ul>
+          <div class="dl"><a href="img/05-kestrel-parts.jpg">See the 6 parts →</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="sechead">
+      <h2>How it works</h2>
+      <p>No calls needed. Everything in writing, before and after the work.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Send it</h3><p>A sketch, a photo with a ruler in it, measurements, or the broken STL file.</p></div>
+      <div class="step"><div class="n">02</div><h3>Quote + questions</h3><p>Scope, price and delivery date agreed in writing before any modelling starts.</p></div>
+      <div class="step"><div class="n">03</div><h3>Model</h3><p>First version in 2–4 working days. Two revision rounds included.</p></div>
+      <div class="step"><div class="n">04</div><h3>Deliver</h3><p>Print-ready STL (plus 3MF/OBJ), the source file, and print orientation notes.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="pricing">
+      <div>
+        <h2>Indicative pricing</h2>
+        <p>Fixed-price quotes after I see the job. Simple jobs are often cheaper than these starting points.</p>
+      </div>
+      <div>
+        <ul class="rates">
+          <li><span class="name">Simple part from sketch or photo</span><span class="dots"></span><span class="price">₹800+ <small>≈ $19</small></span></li>
+          <li><span class="name">Part with several features or a small assembly</span><span class="dots"></span><span class="price">₹2,000–5,000</span></li>
+          <li><span class="name">Enclosure or bracket design</span><span class="dots"></span><span class="price">₹2,500+</span></li>
+          <li><span class="name">STL repair &amp; watertight check</span><span class="dots"></span><span class="price">₹400+ <small>24 h</small></span></li>
+          <li><span class="name">Reverse engineering from a sample</span><span class="dots"></span><span class="price">₹1,500+</span></li>
+        </ul>
+        <p class="fine">Prices in INR; international orders can be quoted in USD through Fiverr / Upwork. Source files are included unless agreed otherwise.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-bottom:14px">
+    <div class="contact">
+      <div>
+        <h2>Have a part, a sketch, or a broken STL?</h2>
+        <p>Send it over with a ruler in the photo if you have one. You'll get a fixed price and a delivery date — usually the same day.</p>
+      </div>
+      <div class="links" id="contact-links"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year">2026</span> Ganesh Shinde · CAD &amp; 3D printing</span>
+    <span>Made in India · replies within a day</span>
+  </footer>
+</div>
+
+<script>
+  // ── CONTACT: fill these three before sharing the page ──────────────
+  const CONTACT = {
+    fiverr: "",                                        // e.g. "https://www.fiverr.com/yourname"
+    upwork: "",                                        // e.g. "https://www.upwork.com/freelancers/~0123..."
+    email:  ""                                         // e.g. "you@gmail.com"
+  };
+  // ───────────────────────────────────────────────────────────────────
+  const box = document.getElementById("contact-links");
+  let any = false;
+  if (CONTACT.fiverr) { any = true; box.insertAdjacentHTML("beforeend",
+    `<a class="solid" href="${CONTACT.fiverr}" target="_blank" rel="noopener">Message on Fiverr →</a>`); }
+  if (CONTACT.upwork) { any = true; box.insertAdjacentHTML("beforeend",
+    `<a href="${CONTACT.upwork}" target="_blank" rel="noopener">Upwork profile →</a>`); }
+  if (CONTACT.email) { any = true; box.insertAdjacentHTML("beforeend",
+    `<a href="mailto:${CONTACT.email}?subject=CAD%20quote">Email ${CONTACT.email}</a>`); }
+  if (!any) {
+    box.insertAdjacentHTML("beforeend",
+      `<span class="pending">Add your Fiverr / Upwork / email links in index.html (CONTACT object)</span>`);
+  }
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
